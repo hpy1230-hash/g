@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101426">
+<title>玩家的遊戲基地｜GAME ARCADE</title>
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#0b1020;--surface:#151d35;--surface2:#1d2948;--text:#f4f6ff;
+  --muted:#aab5d3;--line:#344366;--cyan:#68e4ed;--pink:#ff78b7;
+  --gold:#ffd16b;--purple:#a995ff;--shadow:0 20px 55px #0006;
+}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--text);font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif;
+ background:radial-gradient(ellipse at 15% 0%,#29366b 0,transparent 35%),
+ radial-gradient(ellipse at 90% 15%,#512b60 0,transparent 30%),var(--bg);overflow-x:hidden}
+body.light{color-scheme:light;--bg:#edf1ff;--surface:#fff;--surface2:#f3f5ff;--text:#202744;--muted:#606b8c;--line:#d5dcf0;--shadow:0 18px 45px #52618a22;background:radial-gradient(ellipse at 10% 0%,#d4e5ff 0,transparent 38%),radial-gradient(ellipse at 90% 10%,#f7d9ed 0,transparent 32%),var(--bg)}
+button,a{font:inherit}
+.wrap{width:min(1080px,calc(100% - 36px));margin:auto}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+.brand{font-weight:900;letter-spacing:2px;color:var(--cyan);font-size:.9rem}
+.theme-btn{border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--text);padding:10px 15px;cursor:pointer}
+.hero{text-align:center;padding:64px 10px 50px}
+.kicker{font-size:.78rem;letter-spacing:5px;font-weight:900;color:var(--pink)}
+h1{font-size:clamp(2.4rem,7vw,5rem);line-height:1.12;margin:18px 0;background:linear-gradient(90deg,var(--cyan),#fff,var(--pink),var(--gold));background-clip:text;-webkit-background-clip:text;color:transparent;text-shadow:0 0 38px #70ddeb20}
+.hero p{color:var(--muted);font-size:1.05rem;margin:0 auto;max-width:620px;line-height:1.8}
+.name-edit{margin:24px auto 0;display:flex;justify-content:center;gap:8px;max-width:340px}
+.name-edit input{min-width:0;width:190px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;color:var(--text);outline:none}
+.name-edit input:focus{border-color:var(--cyan)}
+.name-edit button{border:0;border-radius:10px;padding:10px 14px;background:var(--surface2);color:var(--text);font-weight:800;cursor:pointer}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:12px 0 20px}
+.section-head h2{font-size:1.45rem;margin:0}.section-head span{font-size:.85rem;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;padding-bottom:58px}
+.game-card{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:24px;background:linear-gradient(145deg,var(--surface2),var(--surface));box-shadow:var(--shadow);transition:transform .25s,border-color .25s}
+.game-card:hover{transform:translateY(-7px);border-color:var(--cyan)}
+.art{height:220px;display:grid;place-items:center;position:relative;isolation:isolate;overflow:hidden}
+.art:before,.art:after{content:"";position:absolute;border-radius:50%;filter:blur(1px);z-index:-1}
+.art:before{width:240px;height:240px;right:-40px;top:-95px;background:#67e5ed33}
+.art:after{width:190px;height:190px;left:-60px;bottom:-100px;background:#ff78b733}
+.rps-art{background:linear-gradient(135deg,#24214d,#43274d)}
+.dice-art{background:linear-gradient(135deg,#173b53,#34245c)}
+.art-icon{font-size:6.5rem;filter:drop-shadow(0 12px 18px #0007);animation:float 3s ease-in-out infinite}
+.art-label{position:absolute;left:20px;top:18px;font-size:.72rem;letter-spacing:2px;font-weight:900;color:#ffffffb8}
+.card-content{padding:24px}
+.tag{display:inline-block;padding:5px 10px;border-radius:999px;background:#68e4ed1c;color:var(--cyan);font-size:.75rem;font-weight:900;letter-spacing:1px}
+.card-content h3{font-size:1.5rem;margin:13px 0 8px}
+.card-content p{color:var(--muted);line-height:1.75;min-height:55px;margin:0 0 20px}
+.play{display:flex;justify-content:center;align-items:center;gap:9px;text-decoration:none;color:#11172a;font-weight:950;padding:14px 18px;border-radius:13px;background:linear-gradient(100deg,var(--gold),#ff9b83);transition:filter .2s,transform .2s}
+.play:hover{filter:brightness(1.08);transform:scale(1.02)}
+.play.dice{background:linear-gradient(100deg,var(--cyan),#9c9bff)}
+footer{text-align:center;border-top:1px solid var(--line);padding:25px 10px 35px;color:var(--muted);font-size:.82rem}
+.spark{color:var(--gold)}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-10px) rotate(4deg)}}
+@media(max-width:700px){.hero{padding:45px 8px 38px}.cards{grid-template-columns:1fr;gap:17px}.art{height:190px}.section-head{align-items:start;flex-direction:column}.card-content p{min-height:0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand">✦ GAME ARCADE</div>
+    <button class="theme-btn" id="themeToggle" type="button" aria-label="切換深色或淺色模式">☀️ 切換淺色</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="kicker">WELCOME TO MY ARCADE</div>
+      <h1 id="pageTitle">玩家的遊戲基地</h1>
+      <p>冒險者，歡迎來到專屬遊戲大廳！選擇你的挑戰，展現實力與好運，現在就開始闖關吧！</p>
+      <div class="name-edit">
+        <input id="nameInput" type="text" maxlength="16" placeholder="輸入你的名字" aria-label="輸入你的名字">
+        <button id="nameButton" type="button">更新標題</button>
+      </div>
+    </section>
+
+    <section aria-labelledby="gamesTitle">
+      <div class="section-head">
+        <h2 id="gamesTitle">🎮 遊戲選單</h2>
+        <span>SELECT YOUR GAME · 2 GAMES AVAILABLE</span>
+      </div>
+
+      <div class="cards">
+        <article class="game-card">
+          <div class="art rps-art">
+            <span class="art-label">PLAYER VS PLAYER / CPU</span>
+            <div class="art-icon" aria-hidden="true">✊ ✌️ ✋</div>
+          </div>
+          <div class="card-content">
+            <span class="tag">⚡ QUICK BATTLE</span>
+            <h3>猜拳終極大對決</h3>
+            <p>出拳、猜招、拚反應！選擇你的手勢，和對手展開刺激的猜拳對決，看看誰才是真正的猜拳高手。</p>
+            <a class="play" href="rps.html">開始遊玩 <span aria-hidden="true">➜</span></a>
+          </div>
+        </article>
+
+        <article class="game-card">
+          <div class="art dice-art">
+            <span class="art-label">LUCKY DICE ADVENTURE</span>
+            <div class="art-icon" aria-hidden="true">🎲</div>
+          </div>
+          <div class="card-content">
+            <span class="tag">🎲 BOARD GAME</span>
+            <h3>擲雙骰子大對決</h3>
+            <p>擲出你的幸運點數，挑戰電腦、探索大富翁地圖，善用特殊技能與事件，率先抵達終點贏得勝利！</p>
+            <a class="play dice" href="dice.html">開始遊玩 <span aria-hidden="true">➜</span></a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer><span class="spark">★</span> MY GAME BASE <span class="spark">★</span><br>每一次挑戰，都是新的冒險。</footer>
+</div>
+<script>
+const title = document.getElementById("pageTitle");
+const nameInput = document.getElementById("nameInput");
+document.getElementById("nameButton").addEventListener("click", () => {
+  const name = nameInput.value.trim() || "玩家";
+  title.textContent = name + "的遊戲基地";
+  document.title = name + "的遊戲基地｜GAME ARCADE";
+});
+nameInput.addEventListener("keydown", event => {
+  if (event.key === "Enter") document.getElementById("nameButton").click();
+});
+const themeToggle = document.getElementById("themeToggle");
+themeToggle.addEventListener("click", () => {
+  const isLight = document.body.classList.toggle("light");
+  themeToggle.textContent = isLight ? "🌙 切換深色" : "☀️ 切換淺色";
+});
+</script>
+</body>
+</html>
